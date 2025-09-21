@@ -3,13 +3,15 @@ import { Activity, Thermometer, Droplets, Zap, TrendingUp, AlertTriangle, CheckC
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from "recharts";
-
 const Dashboard = () => {
   // Mock real-time data - in production, this would come from MQTT/Supabase
   const [sensorData] = useState({
-    ethylene: 2.3, // ppm
-    temperature: 18.5, // °C
-    humidity: 65, // %
+    ethylene: 2.3,
+    // ppm
+    temperature: 18.5,
+    // °C
+    humidity: 65,
+    // %
     lastUpdated: new Date().toLocaleTimeString(),
     mistingActive: false,
     coolingActive: true,
@@ -17,75 +19,115 @@ const Dashboard = () => {
   });
 
   // Mock historical data for charts
-  const [historicalData] = useState([
-    { time: '00:00', ethylene: 2.1, temperature: 19.2, humidity: 68 },
-    { time: '02:00', ethylene: 2.3, temperature: 18.8, humidity: 66 },
-    { time: '04:00', ethylene: 1.9, temperature: 18.5, humidity: 65 },
-    { time: '06:00', ethylene: 2.0, temperature: 18.2, humidity: 64 },
-    { time: '08:00', ethylene: 2.2, temperature: 18.7, humidity: 67 },
-    { time: '10:00', ethylene: 2.4, temperature: 19.1, humidity: 69 },
-    { time: '12:00', ethylene: 2.3, temperature: 18.5, humidity: 65 },
-  ]);
-
-  const [performanceData] = useState([
-    { unit: 'Unit-001', efficiency: 95, shelfLife: 6.2 },
-    { unit: 'Unit-002', efficiency: 88, shelfLife: 5.8 },
-    { unit: 'Unit-003', efficiency: 97, shelfLife: 6.5 },
-  ]);
-
-  const [systemStatusData] = useState([
-    { name: 'Healthy', value: 2, color: '#22c55e' },
-    { name: 'Warning', value: 1, color: '#f59e0b' },
-    { name: 'Critical', value: 0, color: '#ef4444' },
-  ]);
-
-  const [storageUnits] = useState([
-    {
-      id: "UNIT-001",
-      location: "Warehouse A",
-      onionBatches: 250,
-      shelfLifeExtension: "6.2 weeks",
-      status: "healthy",
-      lastInspection: "2 hours ago"
-    },
-    {
-      id: "UNIT-002", 
-      location: "Warehouse B",
-      onionBatches: 180,
-      shelfLifeExtension: "5.8 weeks",
-      status: "warning",
-      lastInspection: "1 hour ago"
-    },
-    {
-      id: "UNIT-003",
-      location: "Storage C", 
-      onionBatches: 320,
-      shelfLifeExtension: "6.5 weeks",
-      status: "healthy",
-      lastInspection: "30 minutes ago"
-    }
-  ]);
-
+  const [historicalData] = useState([{
+    time: '00:00',
+    ethylene: 2.1,
+    temperature: 19.2,
+    humidity: 68
+  }, {
+    time: '02:00',
+    ethylene: 2.3,
+    temperature: 18.8,
+    humidity: 66
+  }, {
+    time: '04:00',
+    ethylene: 1.9,
+    temperature: 18.5,
+    humidity: 65
+  }, {
+    time: '06:00',
+    ethylene: 2.0,
+    temperature: 18.2,
+    humidity: 64
+  }, {
+    time: '08:00',
+    ethylene: 2.2,
+    temperature: 18.7,
+    humidity: 67
+  }, {
+    time: '10:00',
+    ethylene: 2.4,
+    temperature: 19.1,
+    humidity: 69
+  }, {
+    time: '12:00',
+    ethylene: 2.3,
+    temperature: 18.5,
+    humidity: 65
+  }]);
+  const [performanceData] = useState([{
+    unit: 'Unit-001',
+    efficiency: 95,
+    shelfLife: 6.2
+  }, {
+    unit: 'Unit-002',
+    efficiency: 88,
+    shelfLife: 5.8
+  }, {
+    unit: 'Unit-003',
+    efficiency: 97,
+    shelfLife: 6.5
+  }]);
+  const [systemStatusData] = useState([{
+    name: 'Healthy',
+    value: 2,
+    color: '#22c55e'
+  }, {
+    name: 'Warning',
+    value: 1,
+    color: '#f59e0b'
+  }, {
+    name: 'Critical',
+    value: 0,
+    color: '#ef4444'
+  }]);
+  const [storageUnits] = useState([{
+    id: "UNIT-001",
+    location: "Warehouse A",
+    onionBatches: 250,
+    shelfLifeExtension: "6.2 weeks",
+    status: "healthy",
+    lastInspection: "2 hours ago"
+  }, {
+    id: "UNIT-002",
+    location: "Warehouse B",
+    onionBatches: 180,
+    shelfLifeExtension: "5.8 weeks",
+    status: "warning",
+    lastInspection: "1 hour ago"
+  }, {
+    id: "UNIT-003",
+    location: "Storage C",
+    onionBatches: 320,
+    shelfLifeExtension: "6.5 weeks",
+    status: "healthy",
+    lastInspection: "30 minutes ago"
+  }]);
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "healthy": return "text-green-600";
-      case "warning": return "text-yellow-600";
-      case "critical": return "text-red-600";
-      default: return "text-gray-600";
+      case "healthy":
+        return "text-green-600";
+      case "warning":
+        return "text-yellow-600";
+      case "critical":
+        return "text-red-600";
+      default:
+        return "text-gray-600";
     }
   };
-
   const getStatusIcon = (status: string) => {
     switch (status) {
-      case "healthy": return CheckCircle;
-      case "warning": return AlertTriangle;
-      case "critical": return AlertTriangle;
-      default: return Clock;
+      case "healthy":
+        return CheckCircle;
+      case "warning":
+        return AlertTriangle;
+      case "critical":
+        return AlertTriangle;
+      default:
+        return Clock;
     }
   };
-
-  return (
-    <section className="py-20 bg-background">
+  return <section className="py-20 bg-background">
       <div className="container mx-auto px-6 lg:px-8">
         <div className="text-center mb-16 animate-fade-up">
           <h2 className="text-4xl lg:text-5xl font-display font-bold text-foreground mb-6">
@@ -172,27 +214,13 @@ const Dashboard = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                   <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" />
                   <YAxis stroke="hsl(var(--muted-foreground))" />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'hsl(var(--card))',
-                      border: '1px solid hsl(var(--border))',
-                      borderRadius: '8px'
-                    }}
-                  />
-                  <Line 
-                    type="monotone" 
-                    dataKey="ethylene" 
-                    stroke="hsl(var(--primary))" 
-                    strokeWidth={2}
-                    name="Ethylene (ppm)"
-                  />
-                  <Line 
-                    type="monotone" 
-                    dataKey="temperature" 
-                    stroke="hsl(var(--accent))" 
-                    strokeWidth={2}
-                    name="Temperature (°C)"
-                  />
+                  <Tooltip contentStyle={{
+                  backgroundColor: 'hsl(var(--card))',
+                  border: '1px solid hsl(var(--border))',
+                  borderRadius: '8px'
+                }} />
+                  <Line type="monotone" dataKey="ethylene" stroke="hsl(var(--primary))" strokeWidth={2} name="Ethylene (ppm)" />
+                  <Line type="monotone" dataKey="temperature" stroke="hsl(var(--accent))" strokeWidth={2} name="Temperature (°C)" />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -209,19 +237,12 @@ const Dashboard = () => {
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                   <XAxis dataKey="unit" stroke="hsl(var(--muted-foreground))" />
                   <YAxis stroke="hsl(var(--muted-foreground))" />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: 'hsl(var(--card))',
-                      border: '1px solid hsl(var(--border))',
-                      borderRadius: '8px'
-                    }}
-                  />
-                  <Bar 
-                    dataKey="efficiency" 
-                    fill="hsl(var(--primary))" 
-                    name="Efficiency (%)"
-                    radius={[4, 4, 0, 0]}
-                  />
+                  <Tooltip contentStyle={{
+                  backgroundColor: 'hsl(var(--card))',
+                  border: '1px solid hsl(var(--border))',
+                  borderRadius: '8px'
+                }} />
+                  <Bar dataKey="efficiency" fill="hsl(var(--primary))" name="Efficiency (%)" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -237,33 +258,20 @@ const Dashboard = () => {
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
-                  <Pie
-                    data={systemStatusData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={40}
-                    outerRadius={80}
-                    paddingAngle={5}
-                    dataKey="value"
-                  >
-                    {systemStatusData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
+                  <Pie data={systemStatusData} cx="50%" cy="50%" innerRadius={40} outerRadius={80} paddingAngle={5} dataKey="value">
+                    {systemStatusData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
                   </Pie>
                   <Tooltip />
                 </PieChart>
               </ResponsiveContainer>
             </div>
             <div className="mt-4 space-y-2">
-              {systemStatusData.map((entry, index) => (
-                <div key={index} className="flex items-center gap-2 text-sm">
-                  <div 
-                    className="w-3 h-3 rounded-full" 
-                    style={{ backgroundColor: entry.color }}
-                  />
+              {systemStatusData.map((entry, index) => <div key={index} className="flex items-center gap-2 text-sm">
+                  <div className="w-3 h-3 rounded-full" style={{
+                backgroundColor: entry.color
+              }} />
                   <span>{entry.name}: {entry.value} units</span>
-                </div>
-              ))}
+                </div>)}
             </div>
           </Card>
 
@@ -419,9 +427,8 @@ const Dashboard = () => {
           
           <div className="grid md:grid-cols-3 gap-6">
             {storageUnits.map((unit, index) => {
-              const StatusIcon = getStatusIcon(unit.status);
-              return (
-                <div key={unit.id} className="p-6 bg-muted/30 rounded-xl border border-border hover-lift">
+            const StatusIcon = getStatusIcon(unit.status);
+            return <div key={unit.id} className="p-6 bg-muted/30 rounded-xl border border-border hover-lift">
                   <div className="flex items-center justify-between mb-4">
                     <h4 className="font-semibold text-foreground">{unit.id}</h4>
                     <StatusIcon className={`w-5 h-5 ${getStatusColor(unit.status)}`} />
@@ -445,30 +452,16 @@ const Dashboard = () => {
                       <span className="font-medium">{unit.lastInspection}</span>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                </div>;
+          })}
           </div>
         </Card>
 
         {/* Note about backend */}
         <div className="mt-12 text-center">
-          <div className="bg-gradient-hero rounded-2xl p-8 text-white shadow-strong">
-            <h3 className="text-2xl font-display font-bold mb-4">
-              Connect Real-Time Data
-            </h3>
-            <p className="text-white/90 mb-6 max-w-2xl mx-auto">
-              This dashboard shows mock data for demonstration. To connect your actual MQTT sensors, 
-              database storage, and enable real-time updates, integrate with Supabase.
-            </p>
-            <Button variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
-              Set Up Backend Integration
-            </Button>
-          </div>
+          
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Dashboard;
