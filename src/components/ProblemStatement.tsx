@@ -5,22 +5,22 @@ const ProblemStatement = () => {
     {
       icon: TrendingDown,
       title: "High Post-Harvest Losses",
-      description: "India loses 40% of onion production annually due to inadequate storage",
-      stat: "40%",
+      description: "30-40% onion loss during storage due to sprouting and rotting",
+      stat: "30-40%",
       color: "text-red-500"
     },
     {
       icon: Clock,
-      title: "Short Shelf Life",
-      description: "Traditional storage methods only preserve onions for 2-3 months",
-      stat: "2-3 months",
+      title: "Costly Current Solutions",
+      description: "Silica gel and alumina beads are expensive and unsafe for farmers",
+      stat: "Unsafe",
       color: "text-orange-500"
     },
     {
       icon: DollarSign,
-      title: "Economic Impact",
-      description: "Farmers face ₹15,000 crore losses yearly due to storage issues",
-      stat: "₹15,000 Cr",
+      title: "Cold Storage Issues",
+      description: "High energy consumption makes cold storage unaffordable for small farmers",
+      stat: "High Cost",
       color: "text-red-600"
     },
     {

@@ -5,33 +5,35 @@ const Solution = () => {
   const features = [
     {
       icon: Thermometer,
-      title: "Temperature Control",
-      description: "Automated climate control maintains optimal storage conditions"
+      title: "Smart Ethylene Monitoring",
+      description: "ME3-C₂H₄ sensor with Arduino UNO and NodeMCU (ESP8266) for real-time detection"
     },
     {
       icon: Droplets,
-      title: "Humidity Management",
-      description: "Smart moisture regulation prevents sprouting and rotting"
+      title: "K₂MnO₄ Misting System",
+      description: "Ultrasonic mist maker creates fog from K₂MnO₄ solution to oxidize ethylene quickly"
     },
     {
       icon: Zap,
-      title: "UV Treatment",
-      description: "Controlled UV exposure eliminates harmful pathogens"
+      title: "Dynamic Temperature Control",
+      description: "PWM-controlled Peltier module adjusts cooling intensity automatically"
     },
     {
       icon: Cpu,
-      title: "IoT Monitoring",
-      description: "Real-time data tracking and predictive analytics"
+      title: "IoT Integration",
+      description: "MQTT protocol enables real-time remote monitoring and alerts for farmers"
     }
   ];
 
   const benefits = [
-    "Extends shelf life from 3 months to 12+ months",
-    "Reduces post-harvest losses by 85%",
-    "Maintains nutritional value and quality",
-    "Automated monitoring with mobile alerts",
-    "Energy-efficient and sustainable design",
-    "Scalable for small to large-scale operations"
+    "Extends shelf life from 2-3 weeks to 6-8 weeks",
+    "Reduces post-harvest losses by 30-40%",
+    "Eco-friendly K₂MnO₄ misting replaces toxic chemicals",
+    "MQTT-based remote monitoring with mobile alerts",
+    "Energy-efficient: 20-30% savings vs cold storage",
+    "Scalable for household to warehouse operations",
+    "Produces safe byproducts (MnO₂, KOH, CO₂, H₂O)",
+    "AI-driven anomaly detection and shelf-life prediction"
   ];
 
   return (
@@ -39,14 +41,14 @@ const Solution = () => {
       <div className="container mx-auto px-6 lg:px-8">
         <div className="text-center mb-16 animate-fade-up">
           <h2 className="text-4xl lg:text-5xl font-display font-bold text-foreground mb-6">
-            Our Smart
+            Kand Sanrakshan
             <span className="block bg-gradient-primary bg-clip-text text-transparent">
-              Storage Solution
+              Technology Stack
             </span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Revolutionary technology that combines advanced preservation methods with 
-            intelligent monitoring to create the perfect storage environment for onions.
+            Advanced IoT solution combining ethylene monitoring, automated misting, and dynamic 
+            temperature control for optimal onion preservation with eco-friendly K₂MnO₄ treatment.
           </p>
         </div>
 
@@ -75,7 +77,7 @@ const Solution = () => {
           <div className="animate-slide-in-right">
             <div className="bg-gradient-hero rounded-2xl p-8 text-white shadow-strong">
               <h3 className="text-2xl font-display font-bold mb-6">
-                Advanced Preservation Technology
+                Tech-Teerandaaz Hardware Stack
               </h3>
               
               <div className="space-y-4 mb-6">
@@ -97,7 +99,7 @@ const Solution = () => {
         {/* How It Works */}
         <div className="bg-card rounded-2xl p-8 lg:p-12 shadow-medium animate-fade-up">
           <h3 className="text-3xl font-display font-bold text-center text-foreground mb-12">
-            How It Works
+            Kand Sanrakshan Workflow
           </h3>
           
           <div className="grid md:grid-cols-3 gap-8">
@@ -106,10 +108,10 @@ const Solution = () => {
                 1
               </div>
               <h4 className="text-lg font-semibold text-foreground mb-2">
-                Smart Environment Setup
+                Sensor Data Collection
               </h4>
               <p className="text-muted-foreground">
-                Automated systems create optimal temperature, humidity, and atmospheric conditions
+                ME3-C₂H₄, DS18B20, and DHT11 sensors continuously monitor ethylene, temperature, and humidity
               </p>
             </div>
             
@@ -118,10 +120,10 @@ const Solution = () => {
                 2
               </div>
               <h4 className="text-lg font-semibold text-foreground mb-2">
-                Continuous Monitoring
+                MQTT Data Transmission
               </h4>
               <p className="text-muted-foreground">
-                IoT sensors track conditions 24/7 and adjust parameters automatically
+                Real-time data sent to cloud via MQTT protocol with automated misting and cooling activation
               </p>
             </div>
             
@@ -130,10 +132,10 @@ const Solution = () => {
                 3
               </div>
               <h4 className="text-lg font-semibold text-foreground mb-2">
-                Extended Preservation
+                AI-Driven Optimization
               </h4>
               <p className="text-muted-foreground">
-                Onions maintain quality and freshness for 12+ months with minimal losses
+                Machine learning algorithms provide anomaly detection, shelf-life prediction, and predictive maintenance
               </p>
             </div>
           </div>

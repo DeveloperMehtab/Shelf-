@@ -18,20 +18,21 @@ const Hero = () => {
           <div className="animate-fade-up">
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
               <Zap className="w-4 h-4 mr-2" />
-              SIH 2024 Innovation
+              SIH 2025 • Problem Statement ID: 25053
             </div>
             
             <h1 className="text-5xl lg:text-6xl font-display font-bold text-foreground mb-6 leading-tight">
-              Revolutionizing
-              <span className="block bg-gradient-primary bg-clip-text text-transparent">
-                Onion Storage
+              <span className="bg-gradient-primary bg-clip-text text-transparent">
+                Kand Sanrakshan
               </span>
-              Technology
+              <span className="block text-foreground">
+                Smart Storage Solutions
+              </span>
             </h1>
             
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg">
-              Advanced preservation technology that extends onion shelf life by up to 300%, 
-              reducing post-harvest losses and ensuring year-round fresh supply.
+              IoT-enabled smart storage with real-time ethylene monitoring, K₂MnO₄ misting system, 
+              and dynamic temperature control extending onion shelf life from 2-3 weeks to 6-8 weeks.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -47,16 +48,16 @@ const Hero = () => {
             {/* Stats */}
             <div className="grid grid-cols-3 gap-6">
               <div className="text-center animate-slide-in-left">
-                <div className="text-3xl font-bold text-primary mb-1">300%</div>
-                <div className="text-sm text-muted-foreground">Longer Shelf Life</div>
+                <div className="text-3xl font-bold text-primary mb-1">6-8</div>
+                <div className="text-sm text-muted-foreground">Weeks Shelf Life</div>
               </div>
               <div className="text-center animate-scale-in">
-                <div className="text-3xl font-bold text-accent mb-1">85%</div>
-                <div className="text-sm text-muted-foreground">Reduced Wastage</div>
+                <div className="text-3xl font-bold text-accent mb-1">30-40%</div>
+                <div className="text-sm text-muted-foreground">Loss Prevention</div>
               </div>
               <div className="text-center animate-slide-in-right">
-                <div className="text-3xl font-bold text-primary-dark mb-1">24/7</div>
-                <div className="text-sm text-muted-foreground">Smart Monitoring</div>
+                <div className="text-3xl font-bold text-primary-dark mb-1">20-30%</div>
+                <div className="text-sm text-muted-foreground">Energy Savings</div>
               </div>
             </div>
           </div>

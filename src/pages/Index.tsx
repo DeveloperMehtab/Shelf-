@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import ProblemStatement from "@/components/ProblemStatement";
 import Solution from "@/components/Solution";
 import Impact from "@/components/Impact";
+import Dashboard from "@/components/Dashboard";
 
 const Index = () => {
   return (
@@ -20,6 +21,9 @@ const Index = () => {
         </section>
         <section id="impact">
           <Impact />
+        </section>
+        <section id="dashboard">
+          <Dashboard />
         </section>
       </main>
     </div>

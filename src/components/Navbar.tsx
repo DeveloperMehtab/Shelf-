@@ -10,6 +10,7 @@ const Navbar = () => {
     { name: "Problem", href: "#problem" },
     { name: "Solution", href: "#solution" },
     { name: "Impact", href: "#impact" },
+    { name: "Dashboard", href: "#dashboard" },
     { name: "Team", href: "#team" },
   ];
 
@@ -23,7 +24,7 @@ const Navbar = () => {
               <Leaf className="w-5 h-5 text-primary-foreground" />
             </div>
             <span className="text-xl font-display font-bold text-foreground">
-              OnionTech
+              Kand Sanrakshan
             </span>
           </div>
 
