@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Activity, Thermometer, Droplets, Zap, TrendingUp, AlertTriangle, CheckCircle, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from "recharts";
 
 const Dashboard = () => {
   // Mock real-time data - in production, this would come from MQTT/Supabase
@@ -14,6 +15,29 @@ const Dashboard = () => {
     coolingActive: true,
     systemStatus: "optimal"
   });
+
+  // Mock historical data for charts
+  const [historicalData] = useState([
+    { time: '00:00', ethylene: 2.1, temperature: 19.2, humidity: 68 },
+    { time: '02:00', ethylene: 2.3, temperature: 18.8, humidity: 66 },
+    { time: '04:00', ethylene: 1.9, temperature: 18.5, humidity: 65 },
+    { time: '06:00', ethylene: 2.0, temperature: 18.2, humidity: 64 },
+    { time: '08:00', ethylene: 2.2, temperature: 18.7, humidity: 67 },
+    { time: '10:00', ethylene: 2.4, temperature: 19.1, humidity: 69 },
+    { time: '12:00', ethylene: 2.3, temperature: 18.5, humidity: 65 },
+  ]);
+
+  const [performanceData] = useState([
+    { unit: 'Unit-001', efficiency: 95, shelfLife: 6.2 },
+    { unit: 'Unit-002', efficiency: 88, shelfLife: 5.8 },
+    { unit: 'Unit-003', efficiency: 97, shelfLife: 6.5 },
+  ]);
+
+  const [systemStatusData] = useState([
+    { name: 'Healthy', value: 2, color: '#22c55e' },
+    { name: 'Warning', value: 1, color: '#f59e0b' },
+    { name: 'Critical', value: 0, color: '#ef4444' },
+  ]);
 
   const [storageUnits] = useState([
     {
@@ -132,6 +156,166 @@ const Dashboard = () => {
             </div>
             <div className="text-sm text-muted-foreground">System Status</div>
             <div className="text-xs text-green-600 mt-2">All Systems Go</div>
+          </Card>
+        </div>
+
+        {/* Charts Section */}
+        <div className="grid lg:grid-cols-2 gap-8 mb-12">
+          {/* Historical Sensor Data Chart */}
+          <Card className="p-8 animate-slide-in-left">
+            <h3 className="text-2xl font-display font-bold text-foreground mb-6">
+              Sensor Data Trends (24h)
+            </h3>
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={historicalData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                  <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" />
+                  <YAxis stroke="hsl(var(--muted-foreground))" />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: 'hsl(var(--card))',
+                      border: '1px solid hsl(var(--border))',
+                      borderRadius: '8px'
+                    }}
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey="ethylene" 
+                    stroke="hsl(var(--primary))" 
+                    strokeWidth={2}
+                    name="Ethylene (ppm)"
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey="temperature" 
+                    stroke="hsl(var(--accent))" 
+                    strokeWidth={2}
+                    name="Temperature (°C)"
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+
+          {/* Storage Units Performance Chart */}
+          <Card className="p-8 animate-slide-in-right">
+            <h3 className="text-2xl font-display font-bold text-foreground mb-6">
+              Storage Units Performance
+            </h3>
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={performanceData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                  <XAxis dataKey="unit" stroke="hsl(var(--muted-foreground))" />
+                  <YAxis stroke="hsl(var(--muted-foreground))" />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: 'hsl(var(--card))',
+                      border: '1px solid hsl(var(--border))',
+                      borderRadius: '8px'
+                    }}
+                  />
+                  <Bar 
+                    dataKey="efficiency" 
+                    fill="hsl(var(--primary))" 
+                    name="Efficiency (%)"
+                    radius={[4, 4, 0, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </Card>
+        </div>
+
+        {/* System Status Chart & Insights */}
+        <div className="grid lg:grid-cols-3 gap-8 mb-12">
+          <Card className="p-8 animate-fade-up">
+            <h3 className="text-xl font-display font-bold text-foreground mb-6">
+              System Status Distribution
+            </h3>
+            <div className="h-48">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={systemStatusData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={40}
+                    outerRadius={80}
+                    paddingAngle={5}
+                    dataKey="value"
+                  >
+                    {systemStatusData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="mt-4 space-y-2">
+              {systemStatusData.map((entry, index) => (
+                <div key={index} className="flex items-center gap-2 text-sm">
+                  <div 
+                    className="w-3 h-3 rounded-full" 
+                    style={{ backgroundColor: entry.color }}
+                  />
+                  <span>{entry.name}: {entry.value} units</span>
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          <Card className="lg:col-span-2 p-8 animate-fade-up">
+            <h3 className="text-xl font-display font-bold text-foreground mb-6">
+              Real-Time Analytics
+            </h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <CheckCircle className="w-4 h-4 text-green-600" />
+                    <span className="font-medium text-green-800">Optimal Performance</span>
+                  </div>
+                  <p className="text-sm text-green-700">
+                    All storage units operating within optimal parameters
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <TrendingUp className="w-4 h-4 text-blue-600" />
+                    <span className="font-medium text-blue-800">Energy Efficiency</span>
+                  </div>
+                  <p className="text-sm text-blue-700">
+                    25% below average consumption this week
+                  </p>
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Activity className="w-4 h-4 text-purple-600" />
+                    <span className="font-medium text-purple-800">Predictive Alert</span>
+                  </div>
+                  <p className="text-sm text-purple-700">
+                    Next maintenance window: 15 days
+                  </p>
+                </div>
+                
+                <div className="p-4 bg-amber-50 rounded-lg border border-amber-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Droplets className="w-4 h-4 text-amber-600" />
+                    <span className="font-medium text-amber-800">Solution Level</span>
+                  </div>
+                  <p className="text-sm text-amber-700">
+                    K₂MnO₄ solution at 78% capacity
+                  </p>
+                </div>
+              </div>
+            </div>
           </Card>
         </div>
 

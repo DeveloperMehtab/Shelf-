@@ -1,7 +1,5 @@
 import { CheckCircle, Thermometer, Droplets, Zap, Cpu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import iotTechImage from "@/assets/iot-sensors-tech.jpg";
-import workflowImage from "@/assets/workflow-diagram.jpg";
 
 const Solution = () => {
   const features = [
@@ -48,14 +46,7 @@ const Solution = () => {
               Technology Stack
             </span>
           </h2>
-          <div className="max-w-4xl mx-auto mb-8">
-            <img 
-              src={iotTechImage} 
-              alt="IoT sensors and technology stack"
-              className="w-full h-64 object-cover rounded-xl shadow-medium"
-            />
-          </div>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Smart IoT + Eco-friendly misting + AI optimization
           </p>
         </div>
@@ -104,37 +95,47 @@ const Solution = () => {
           </div>
         </div>
 
-        {/* How It Works - Visual Workflow */}
+        {/* How It Works */}
         <div className="bg-card rounded-2xl p-8 lg:p-12 shadow-medium animate-fade-up">
-          <h3 className="text-3xl font-display font-bold text-center text-foreground mb-8">
+          <h3 className="text-3xl font-display font-bold text-center text-foreground mb-12">
             How It Works
           </h3>
           
-          <div className="max-w-4xl mx-auto">
-            <img 
-              src={workflowImage} 
-              alt="Kand Sanrakshan workflow diagram"
-              className="w-full h-auto rounded-xl shadow-medium mb-6"
-            />
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold text-xl mx-auto mb-4">
+                1
+              </div>
+              <h4 className="text-lg font-semibold text-foreground mb-2">
+                Monitor
+              </h4>
+              <p className="text-muted-foreground">
+                Sensors track ethylene, temperature, humidity
+              </p>
+            </div>
             
-            <div className="grid md:grid-cols-3 gap-6 text-center">
-              <div>
-                <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold mx-auto mb-2">1</div>
-                <h4 className="font-semibold text-foreground mb-1">Monitor</h4>
-                <p className="text-sm text-muted-foreground">Sensors track ethylene, temp, humidity</p>
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-accent rounded-full flex items-center justify-center text-accent-foreground font-bold text-xl mx-auto mb-4">
+                2
               </div>
-              
-              <div>
-                <div className="w-12 h-12 bg-gradient-accent rounded-full flex items-center justify-center text-accent-foreground font-bold mx-auto mb-2">2</div>
-                <h4 className="font-semibold text-foreground mb-1">Transmit</h4>
-                <p className="text-sm text-muted-foreground">MQTT sends data to cloud</p>
+              <h4 className="text-lg font-semibold text-foreground mb-2">
+                Transmit
+              </h4>
+              <p className="text-muted-foreground">
+                MQTT sends data to cloud for processing
+              </p>
+            </div>
+            
+            <div className="text-center">
+              <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold text-xl mx-auto mb-4">
+                3
               </div>
-              
-              <div>
-                <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold mx-auto mb-2">3</div>
-                <h4 className="font-semibold text-foreground mb-1">Optimize</h4>
-                <p className="text-sm text-muted-foreground">AI controls misting & cooling</p>
-              </div>
+              <h4 className="text-lg font-semibold text-foreground mb-2">
+                Optimize
+              </h4>
+              <p className="text-muted-foreground">
+                AI controls misting & cooling systems
+              </p>
             </div>
           </div>
         </div>

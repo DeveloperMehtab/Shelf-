@@ -1,5 +1,4 @@
 import { TrendingUp, Users, Leaf, Target } from "lucide-react";
-import preservedOnionsImage from "@/assets/preserved-onions.jpg";
 
 const Impact = () => {
   const impacts = [
@@ -43,16 +42,7 @@ const Impact = () => {
               Results
             </span>
           </h2>
-          
-          <div className="max-w-4xl mx-auto mb-6">
-            <img 
-              src={preservedOnionsImage} 
-              alt="Fresh preserved onions with extended shelf life"
-              className="w-full h-64 object-cover rounded-xl shadow-medium"
-            />
-          </div>
-          
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Proven results: 6-8 weeks shelf life + 30% reduced losses
           </p>
         </div>

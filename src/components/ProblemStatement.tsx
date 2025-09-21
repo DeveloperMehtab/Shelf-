@@ -1,5 +1,4 @@
 import { AlertTriangle, TrendingDown, Clock, DollarSign } from "lucide-react";
-import onionProblemsImage from "@/assets/onion-storage-problems.jpg";
 
 const ProblemStatement = () => {
   const problems = [
@@ -43,16 +42,9 @@ const ProblemStatement = () => {
               Crisis
             </span>
           </h2>
-          <div className="max-w-4xl mx-auto">
-            <img 
-              src={onionProblemsImage} 
-              alt="Onion storage problems - rotting and sprouting"
-              className="w-full h-64 object-cover rounded-xl mb-6 shadow-medium"
-            />
-            <p className="text-lg text-muted-foreground">
-              Onion storage crisis → massive losses + price volatility
-            </p>
-          </div>
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            Onion storage crisis → massive losses + price volatility
+          </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
