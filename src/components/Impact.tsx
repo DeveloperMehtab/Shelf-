@@ -1,4 +1,5 @@
 import { TrendingUp, Users, Leaf, Target } from "lucide-react";
+import preservedOnionsImage from "@/assets/preserved-onions.jpg";
 
 const Impact = () => {
   const impacts = [
@@ -6,28 +7,28 @@ const Impact = () => {
       icon: TrendingUp,
       title: "Economic Impact",
       value: "₹50,000 Cr",
-      description: "Potential annual savings for Indian farmers through reduced post-harvest losses",
+      description: "Reduced post-harvest losses for farmers",
       color: "text-green-600"
     },
     {
       icon: Users,
       title: "Farmers Benefited",
       value: "2.5M+",
-      description: "Small to medium-scale onion farmers can adopt this affordable technology",
+      description: "Small-scale farmers benefit from affordable tech",
       color: "text-blue-600"
     },
     {
       icon: Leaf,
       title: "Environmental Benefit",
       value: "40%",
-      description: "Reduction in food waste contributing to sustainable agriculture practices",
+      description: "Food waste reduction = sustainable agriculture",
       color: "text-green-500"
     },
     {
       icon: Target,
       title: "Market Stability",
       value: "Year-Round",
-      description: "Consistent onion supply helping stabilize market prices for consumers",
+      description: "Stable onion supply = stable prices",
       color: "text-purple-600"
     }
   ];
@@ -37,14 +38,22 @@ const Impact = () => {
       <div className="container mx-auto px-6 lg:px-8">
         <div className="text-center mb-16 animate-fade-up">
           <h2 className="text-4xl lg:text-5xl font-display font-bold text-foreground mb-6">
-            Transformative
+            Impact &
             <span className="block bg-gradient-primary bg-clip-text text-transparent">
-              Impact
+              Results
             </span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Our solution doesn't just improve storage - it revolutionizes the entire 
-            onion supply chain, creating value for farmers, consumers, and the environment.
+          
+          <div className="max-w-4xl mx-auto mb-6">
+            <img 
+              src={preservedOnionsImage} 
+              alt="Fresh preserved onions with extended shelf life"
+              className="w-full h-64 object-cover rounded-xl shadow-medium"
+            />
+          </div>
+          
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Proven results: 6-8 weeks shelf life + 30% reduced losses
           </p>
         </div>
 
@@ -79,9 +88,8 @@ const Impact = () => {
           <h3 className="text-3xl lg:text-4xl font-display font-bold text-white mb-6">
             Ready to Transform Agriculture?
           </h3>
-          <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-            Join us in revolutionizing onion storage technology and creating a 
-            sustainable future for Indian agriculture.
+          <p className="text-lg text-white/90 mb-8 max-w-2xl mx-auto">
+            Join the agricultural revolution with Kand Sanrakshan technology
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

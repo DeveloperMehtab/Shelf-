@@ -1,27 +1,29 @@
 import { CheckCircle, Thermometer, Droplets, Zap, Cpu } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import iotTechImage from "@/assets/iot-sensors-tech.jpg";
+import workflowImage from "@/assets/workflow-diagram.jpg";
 
 const Solution = () => {
   const features = [
     {
       icon: Thermometer,
       title: "Smart Ethylene Monitoring",
-      description: "ME3-C₂H₄ sensor with Arduino UNO and NodeMCU (ESP8266) for real-time detection"
+      description: "ME3-C₂H₄ sensor + Arduino UNO + ESP8266"
     },
     {
       icon: Droplets,
       title: "K₂MnO₄ Misting System",
-      description: "Ultrasonic mist maker creates fog from K₂MnO₄ solution to oxidize ethylene quickly"
+      description: "Ultrasonic mist maker + eco-friendly oxidation"
     },
     {
       icon: Zap,
-      title: "Dynamic Temperature Control",
-      description: "PWM-controlled Peltier module adjusts cooling intensity automatically"
+      title: "Dynamic Temperature Control", 
+      description: "PWM Peltier module + automatic cooling"
     },
     {
       icon: Cpu,
       title: "IoT Integration",
-      description: "MQTT protocol enables real-time remote monitoring and alerts for farmers"
+      description: "MQTT protocol + real-time alerts"
     }
   ];
 
@@ -46,9 +48,15 @@ const Solution = () => {
               Technology Stack
             </span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Advanced IoT solution combining ethylene monitoring, automated misting, and dynamic 
-            temperature control for optimal onion preservation with eco-friendly K₂MnO₄ treatment.
+          <div className="max-w-4xl mx-auto mb-8">
+            <img 
+              src={iotTechImage} 
+              alt="IoT sensors and technology stack"
+              className="w-full h-64 object-cover rounded-xl shadow-medium"
+            />
+          </div>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Smart IoT + Eco-friendly misting + AI optimization
           </p>
         </div>
 
@@ -96,47 +104,37 @@ const Solution = () => {
           </div>
         </div>
 
-        {/* How It Works */}
+        {/* How It Works - Visual Workflow */}
         <div className="bg-card rounded-2xl p-8 lg:p-12 shadow-medium animate-fade-up">
-          <h3 className="text-3xl font-display font-bold text-center text-foreground mb-12">
-            Kand Sanrakshan Workflow
+          <h3 className="text-3xl font-display font-bold text-center text-foreground mb-8">
+            How It Works
           </h3>
           
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold text-xl mx-auto mb-4">
-                1
-              </div>
-              <h4 className="text-lg font-semibold text-foreground mb-2">
-                Sensor Data Collection
-              </h4>
-              <p className="text-muted-foreground">
-                ME3-C₂H₄, DS18B20, and DHT11 sensors continuously monitor ethylene, temperature, and humidity
-              </p>
-            </div>
+          <div className="max-w-4xl mx-auto">
+            <img 
+              src={workflowImage} 
+              alt="Kand Sanrakshan workflow diagram"
+              className="w-full h-auto rounded-xl shadow-medium mb-6"
+            />
             
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-accent rounded-full flex items-center justify-center text-accent-foreground font-bold text-xl mx-auto mb-4">
-                2
+            <div className="grid md:grid-cols-3 gap-6 text-center">
+              <div>
+                <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold mx-auto mb-2">1</div>
+                <h4 className="font-semibold text-foreground mb-1">Monitor</h4>
+                <p className="text-sm text-muted-foreground">Sensors track ethylene, temp, humidity</p>
               </div>
-              <h4 className="text-lg font-semibold text-foreground mb-2">
-                MQTT Data Transmission
-              </h4>
-              <p className="text-muted-foreground">
-                Real-time data sent to cloud via MQTT protocol with automated misting and cooling activation
-              </p>
-            </div>
-            
-            <div className="text-center">
-              <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold text-xl mx-auto mb-4">
-                3
+              
+              <div>
+                <div className="w-12 h-12 bg-gradient-accent rounded-full flex items-center justify-center text-accent-foreground font-bold mx-auto mb-2">2</div>
+                <h4 className="font-semibold text-foreground mb-1">Transmit</h4>
+                <p className="text-sm text-muted-foreground">MQTT sends data to cloud</p>
               </div>
-              <h4 className="text-lg font-semibold text-foreground mb-2">
-                AI-Driven Optimization
-              </h4>
-              <p className="text-muted-foreground">
-                Machine learning algorithms provide anomaly detection, shelf-life prediction, and predictive maintenance
-              </p>
+              
+              <div>
+                <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold mx-auto mb-2">3</div>
+                <h4 className="font-semibold text-foreground mb-1">Optimize</h4>
+                <p className="text-sm text-muted-foreground">AI controls misting & cooling</p>
+              </div>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { AlertTriangle, TrendingDown, Clock, DollarSign } from "lucide-react";
+import onionProblemsImage from "@/assets/onion-storage-problems.jpg";
 
 const ProblemStatement = () => {
   const problems = [
@@ -42,10 +43,16 @@ const ProblemStatement = () => {
               Crisis
             </span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Onion storage in India faces critical challenges that result in massive economic losses, 
-            food wastage, and price volatility affecting millions of farmers and consumers.
-          </p>
+          <div className="max-w-4xl mx-auto">
+            <img 
+              src={onionProblemsImage} 
+              alt="Onion storage problems - rotting and sprouting"
+              className="w-full h-64 object-cover rounded-xl mb-6 shadow-medium"
+            />
+            <p className="text-lg text-muted-foreground">
+              Onion storage crisis → massive losses + price volatility
+            </p>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">

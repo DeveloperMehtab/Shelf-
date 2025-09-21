@@ -30,9 +30,9 @@ const Hero = () => {
               </span>
             </h1>
             
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed max-w-lg">
-              IoT-enabled smart storage with real-time ethylene monitoring, K₂MnO₄ misting system, 
-              and dynamic temperature control extending onion shelf life from 2-3 weeks to 6-8 weeks.
+            <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-lg">
+              <strong>2-3 weeks → 6-8 weeks</strong> shelf life extension<br/>
+              Smart sensors + Eco-friendly misting + AI control
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
