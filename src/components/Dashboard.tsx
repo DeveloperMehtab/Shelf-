@@ -55,18 +55,36 @@ const Dashboard = () => {
     temperature: 18.5,
     humidity: 65
   }]);
-  const [performanceData] = useState([{
-    unit: 'Unit-001',
-    efficiency: 95,
-    shelfLife: 6.2
+  const [costSavingsData] = useState([{
+    month: 'Jan',
+    savings: 15000,
+    revenue: 45000,
+    wastage: 8
   }, {
-    unit: 'Unit-002',
-    efficiency: 88,
-    shelfLife: 5.8
+    month: 'Feb',
+    savings: 18000,
+    revenue: 52000,
+    wastage: 6
   }, {
-    unit: 'Unit-003',
-    efficiency: 97,
-    shelfLife: 6.5
+    month: 'Mar',
+    savings: 22000,
+    revenue: 58000,
+    wastage: 5
+  }, {
+    month: 'Apr',
+    savings: 25000,
+    revenue: 62000,
+    wastage: 4
+  }, {
+    month: 'May',
+    savings: 28000,
+    revenue: 68000,
+    wastage: 3
+  }, {
+    month: 'Jun',
+    savings: 32000,
+    revenue: 75000,
+    wastage: 2
   }]);
   const [systemStatusData] = useState([{
     name: 'Healthy',
@@ -226,23 +244,24 @@ const Dashboard = () => {
             </div>
           </Card>
 
-          {/* Storage Units Performance Chart */}
+          {/* Cost Savings & Revenue Chart */}
           <Card className="p-8 animate-slide-in-right">
             <h3 className="text-2xl font-display font-bold text-foreground mb-6">
-              Storage Units Performance
+              Monthly Cost Savings & Revenue
             </h3>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={performanceData}>
+                <BarChart data={costSavingsData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                  <XAxis dataKey="unit" stroke="hsl(var(--muted-foreground))" />
+                  <XAxis dataKey="month" stroke="hsl(var(--muted-foreground))" />
                   <YAxis stroke="hsl(var(--muted-foreground))" />
                   <Tooltip contentStyle={{
                   backgroundColor: 'hsl(var(--card))',
                   border: '1px solid hsl(var(--border))',
                   borderRadius: '8px'
                 }} />
-                  <Bar dataKey="efficiency" fill="hsl(var(--primary))" name="Efficiency (%)" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="savings" fill="hsl(var(--primary))" name="Cost Savings (₹)" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="revenue" fill="hsl(var(--accent))" name="Revenue Increase (₹)" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
