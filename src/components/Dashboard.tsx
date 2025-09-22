@@ -4,99 +4,100 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from "recharts";
 const Dashboard = () => {
-  // Mock real-time data - in production, this would come from MQTT/Supabase
+  // Realistic sensor data for onion storage monitoring
   const [sensorData] = useState({
-    ethylene: 2.3,
-    // ppm
-    temperature: 18.5,
-    // °C
-    humidity: 65,
-    // %
+    ethylene: 0.8,  // Normal range 0.1-1.0 ppm for fresh storage
+    temperature: 2.5, // Optimal cold storage temperature 0-4°C
+    humidity: 85, // Optimal humidity 80-90% for onion storage
     lastUpdated: new Date().toLocaleTimeString(),
-    mistingActive: false,
+    mistingActive: true,
     coolingActive: true,
     systemStatus: "optimal"
   });
 
-  // Mock historical data for charts
+  // Realistic 24-hour sensor trends
   const [historicalData] = useState([{
     time: '00:00',
-    ethylene: 2.1,
-    temperature: 19.2,
-    humidity: 68
-  }, {
-    time: '02:00',
-    ethylene: 2.3,
-    temperature: 18.8,
-    humidity: 66
+    ethylene: 0.6,
+    temperature: 3.2,
+    humidity: 88
   }, {
     time: '04:00',
-    ethylene: 1.9,
-    temperature: 18.5,
-    humidity: 65
-  }, {
-    time: '06:00',
-    ethylene: 2.0,
-    temperature: 18.2,
-    humidity: 64
+    ethylene: 0.7,
+    temperature: 2.8,
+    humidity: 86
   }, {
     time: '08:00',
-    ethylene: 2.2,
-    temperature: 18.7,
-    humidity: 67
-  }, {
-    time: '10:00',
-    ethylene: 2.4,
-    temperature: 19.1,
-    humidity: 69
+    ethylene: 0.9,
+    temperature: 2.2,
+    humidity: 84
   }, {
     time: '12:00',
-    ethylene: 2.3,
-    temperature: 18.5,
-    humidity: 65
+    ethylene: 1.1,
+    temperature: 2.8,
+    humidity: 85
+  }, {
+    time: '16:00',
+    ethylene: 0.8,
+    temperature: 2.5,
+    humidity: 87
+  }, {
+    time: '20:00',
+    ethylene: 0.6,
+    temperature: 2.4,
+    humidity: 88
+  }, {
+    time: '24:00',
+    ethylene: 0.8,
+    temperature: 2.5,
+    humidity: 85
   }]);
+
+  // Realistic monthly business impact data
   const [costSavingsData] = useState([{
     month: 'Jan',
-    savings: 15000,
-    revenue: 45000,
-    wastage: 8
+    savings: 12000,   // Reduced wastage savings
+    revenue: 85000,   // Total revenue from extended shelf life
+    wastage: 15       // Wastage percentage before system
   }, {
     month: 'Feb',
-    savings: 18000,
-    revenue: 52000,
-    wastage: 6
+    savings: 18500,
+    revenue: 92000,
+    wastage: 12
   }, {
     month: 'Mar',
     savings: 22000,
-    revenue: 58000,
-    wastage: 5
+    revenue: 98000,
+    wastage: 10
   }, {
     month: 'Apr',
-    savings: 25000,
-    revenue: 62000,
-    wastage: 4
+    savings: 28000,
+    revenue: 105000,
+    wastage: 8
   }, {
     month: 'May',
-    savings: 28000,
-    revenue: 68000,
-    wastage: 3
+    savings: 32000,
+    revenue: 112000,
+    wastage: 6
   }, {
     month: 'Jun',
-    savings: 32000,
-    revenue: 75000,
-    wastage: 2
+    savings: 38000,
+    revenue: 125000,
+    wastage: 4
   }]);
+
+  // Realistic system status for multiple storage units
   const [systemStatusData] = useState([{
-    name: 'Healthy',
-    value: 2,
+    name: 'Optimal',
+    value: 12,  // 12 units running optimally
     color: '#22c55e'
   }, {
     name: 'Warning',
-    value: 1,
+    value: 3,   // 3 units need attention
     color: '#f59e0b'
   }, {
     name: 'Critical',
-    value: 0,
+    value: 1,   // 1 unit needs immediate action
     color: '#ef4444'
   }]);
   const [storageUnits] = useState([{
