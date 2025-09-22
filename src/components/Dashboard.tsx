@@ -53,36 +53,30 @@ const Dashboard = () => {
     humidity: 85
   }]);
 
-  // Realistic monthly business impact data
+  // Monthly cost savings data (no revenue yet as we're a new project)
   const [costSavingsData] = useState([{
     month: 'Jan',
     savings: 12000,   // Reduced wastage savings
-    revenue: 85000,   // Total revenue from extended shelf life
     wastage: 15       // Wastage percentage before system
   }, {
     month: 'Feb',
     savings: 18500,
-    revenue: 92000,
     wastage: 12
   }, {
     month: 'Mar',
     savings: 22000,
-    revenue: 98000,
     wastage: 10
   }, {
     month: 'Apr',
     savings: 28000,
-    revenue: 105000,
     wastage: 8
   }, {
     month: 'May',
     savings: 32000,
-    revenue: 112000,
     wastage: 6
   }, {
     month: 'Jun',
     savings: 38000,
-    revenue: 125000,
     wastage: 4
   }]);
 
@@ -245,10 +239,10 @@ const Dashboard = () => {
             </div>
           </Card>
 
-          {/* Cost Savings & Revenue Chart */}
+          {/* Cost Savings Chart */}
           <Card className="p-8 animate-slide-in-right">
             <h3 className="text-2xl font-display font-bold text-foreground mb-6">
-              Monthly Cost Savings & Revenue
+              Monthly Cost Savings
             </h3>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
@@ -262,7 +256,6 @@ const Dashboard = () => {
                   borderRadius: '8px'
                 }} />
                   <Bar dataKey="savings" fill="hsl(var(--primary))" name="Cost Savings (₹)" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="revenue" fill="hsl(var(--accent))" name="Revenue Increase (₹)" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
