@@ -420,42 +420,7 @@ const Dashboard = () => {
         </div>
 
         {/* Storage Units Overview */}
-        <Card className="p-8 animate-fade-up">
-          <h3 className="text-2xl font-display font-bold text-foreground mb-6">
-            Storage Units Overview
-          </h3>
-          
-          <div className="grid md:grid-cols-3 gap-6">
-            {storageUnits.map((unit, index) => {
-            const StatusIcon = getStatusIcon(unit.status);
-            return <div key={unit.id} className="p-6 bg-muted/30 rounded-xl border border-border hover-lift">
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="font-semibold text-foreground">{unit.id}</h4>
-                    <StatusIcon className={`w-5 h-5 ${getStatusColor(unit.status)}`} />
-                  </div>
-                  
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Location:</span>
-                      <span className="font-medium">{unit.location}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Onion Batches:</span>
-                      <span className="font-medium">{unit.onionBatches} kg</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Shelf Life:</span>
-                      <span className="font-medium text-green-600">{unit.shelfLifeExtension}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Last Check:</span>
-                      <span className="font-medium">{unit.lastInspection}</span>
-                    </div>
-                  </div>
-                </div>;
-          })}
-          </div>
-        </Card>
+        
 
         {/* Note about backend */}
         <div className="mt-12 text-center">
