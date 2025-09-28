@@ -44,7 +44,7 @@ const Navbar = () => {
           {/* CTA Button */}
           <div className="hidden md:block">
             <Button variant="hero" size="sm">
-              Contact Us
+              Login
             </Button>
           </div>
 
