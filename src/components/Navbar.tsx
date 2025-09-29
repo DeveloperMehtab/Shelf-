@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Leaf } from "lucide-react";
+import { Menu, X, Leaf, LogOut } from "lucide-react";
+import { LoginForm } from "@/components/LoginForm";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [showLoginForm, setShowLoginForm] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
 
   const navItems = [
     { name: "Home", href: "#home" },
@@ -13,6 +17,14 @@ const Navbar = () => {
     { name: "Dashboard", href: "#dashboard" },
     { name: "Team", href: "#team" },
   ];
+
+  const handleLoginClick = () => {
+    setShowLoginForm(true);
+  };
+
+  const handleCloseLoginForm = () => {
+    setShowLoginForm(false);
+  };
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
@@ -43,9 +55,19 @@ const Navbar = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button variant="hero" size="sm">
-              Login
-            </Button>
+            {isAuthenticated ? (
+              <div className="flex items-center gap-3">
+                <span className="text-sm font-medium">Hello, {user?.name}</span>
+                <Button variant="outline" size="sm" onClick={logout}>
+                  <LogOut className="h-4 w-4 mr-2" />
+                  Logout
+                </Button>
+              </div>
+            ) : (
+              <Button variant="hero" size="sm" onClick={handleLoginClick}>
+                Login
+              </Button>
+            )}
           </div>
 
           {/* Mobile menu button */}
@@ -75,13 +97,31 @@ const Navbar = () => {
                   {item.name}
                 </a>
               ))}
-              <Button variant="hero" size="sm" className="mt-2 self-start">
-                Contact Us
-              </Button>
+              {isAuthenticated ? (
+                <Button variant="outline" size="sm" className="mt-2 self-start" onClick={logout}>
+                  <LogOut className="h-4 w-4 mr-2" />
+                  Logout
+                </Button>
+              ) : (
+                <Button 
+                  variant="hero" 
+                  size="sm" 
+                  className="mt-2 self-start"
+                  onClick={() => {
+                    setIsOpen(false);
+                    setShowLoginForm(true);
+                  }}
+                >
+                  Login
+                </Button>
+              )}
             </div>
           </div>
         )}
       </div>
+
+      {/* Login Form Modal */}
+      {showLoginForm && <LoginForm onClose={handleCloseLoginForm} />}
     </nav>
   );
 };
